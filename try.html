@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Falcon Mega Builders Store | Premium Distributor</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        /* CSS RESET & VARIABLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --falcon-gold: #FFC107;
+            --falcon-dark: #1E2229;
+            --falcon-blue: #0D47A1;
+            --light-gray: #F5F7FA;
+            --text-dark: #2C3E50;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* LIVE TICKER */
+        .ticker-bar {
+            background-color: var(--falcon-blue);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+            overflow: hidden;
+        }
+
+        .ticker-text {
+            display: inline-block;
+            white-space: nowrap;
+            padding-left: 100%;
+            animation: ticker 25s linear infinite;
+            font-weight: 600;
+        }
+
+        @keyframes ticker {
+            0% {
+                transform: translate3d(0, 0, 0);
+            }
+
+            100% {
+                transform: translate3d(-100%, 0, 0);
+            }
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            background-color: var(--falcon-dark);
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+        }
+
+        .logo span {
+            color: var(--falcon-gold);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: #ADB5BD;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        nav ul li a:hover {
+            color: var(--falcon-gold);
+        }
+
+        .nav-btn {
+            background-color: var(--falcon-gold);
+            color: var(--falcon-dark);
+            padding: 10px 22px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 4px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(rgba(13, 71, 161, 0.65), rgba(30, 34, 41, 0.85)), url('https://images.unsplash.com/photo-1590069261209-f8e9b8642343?q=80&w=1200') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            color: var(--falcon-gold);
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin-bottom: 30px;
+            color: #E9ECEF;
+        }
+
+        /* SECTION LAYOUT */
+        section {
+            padding: 80px 8%;
+        }
+
+        .sec-title {
+            text-align: center;
+            font-size: 36px;
+            color: var(--falcon-dark);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .sec-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background-color: var(--falcon-gold);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* ABOUT SECTION */
+        .about-container {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .about-stats {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background-color: var(--light-gray);
+            padding: 30px;
+            text-align: center;
+            border-radius: 6px;
+            border-bottom: 4px solid var(--falcon-blue);
+        }
+
+        .stat-card h3 {
+            font-size: 32px;
+            color: var(--falcon-blue);
+        }
+
+        /* PRODUCTS SECTION WITH CARDS & DETAILS */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #E9ECEF;
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .prod-img {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #fff;
+            font-size: 20px;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .bg-opc {
+            background: linear-gradient(45deg, #555, #777);
+        }
+
+        .bg-src {
+            background: linear-gradient(45deg, #1A237E, #3F51B5);
+        }
+
+        .bg-bond {
+            background: linear-gradient(45deg, #E65100, #F57C00);
+        }
+
+        .bg-white {
+            background: linear-gradient(45deg, #B0BEC5, #ECEFF1);
+            color: #333;
+            text-shadow: none;
+        }
+
+        .prod-info {
+            padding: 25px;
+        }
+
+        .prod-info h3 {
+            margin-bottom: 10px;
+            color: var(--falcon-dark);
+        }
+
+        .prod-info p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+            min-height: 60px;
+            line-height: 1.5;
+        }
+
+        /* CARD ACTION BUTTON */
+        .view-gallery-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 12px;
+            background: var(--falcon-blue);
+            color: white;
+            border: none;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .view-gallery-btn:hover {
+            background: var(--falcon-dark);
+            color: var(--falcon-gold);
+        }
+
+        /* POPUP MODAL STYLING FOR 10 IMAGES */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 900px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-radius: 8px;
+            padding: 30px;
+            position: relative;
+            animation: modalSlid 0.3s ease;
+        }
+
+        @keyframes modalSlid {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .mini-card {
+            background: var(--light-gray);
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .mini-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+
+        .mini-card h5 {
+            font-size: 13px;
+            margin-bottom: 4px;
+            color: var(--falcon-dark);
+        }
+
+        .mini-card span {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--falcon-blue);
+        }
+
+        /* RATES & CALCULATOR */
+        .pricing-bg {
+            background-color: var(--light-gray);
+        }
+
+        .price-calc-container {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .price-table-wrap {
+            flex: 1.2;
+            min-width: 300px;
+        }
+
+        .calc-wrap {
+            flex: 0.8;
+            min-width: 300px;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th,
+        td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #E9ECEF;
+        }
+
+        th {
+            background-color: var(--falcon-dark);
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #CCC;
+            border-radius: 4px;
+        }
+
+        .calc-result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #E3F2FD;
+            border-radius: 4px;
+            font-weight: 700;
+            color: var(--falcon-blue);
+            font-size: 18px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--falcon-dark);
+            color: white;
+            padding: 40px 8% 20px;
+            text-align: center;
+        }
+
+        footer p {
+            color: #888;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 992px) {
+            .about-container {
+                flex-direction: column;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ticker-bar">
+        <div class="ticker-text">
+            🔥 STOCK UPDATE: Fresh stock of Falcon OPC, SRC, Premium Tile Bond, and White Cement has arrived. Special
+            wholesale discounts are available on bulk orders!
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">🦅 FALCON <span>BUILDERS STORE</span></div>
+        <nav>
+            <ul>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#products">Our Products</a></li>
+                <li><a href="#rates">Live Rates & Calc</a></li>
+            </ul>
+        </nav>
+        <a href="https://wa.me/923001234567" class="nav-btn" target="_blank">Get Today's Rate</a>
+    </header>
+
+    <section class="hero">
+        <h1>Complete Building Material <span>Solutions</span></h1>
+        <p>Premium quality Falcon Cement, ultra-grip Tile Bond, and bright White Cement are now available under one
+            roof. We guarantee premium quality at competitive wholesale market rates.</p>
+    </section>
+
+    <section id="about">
+        <h2 class="sec-title">About Our Company</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <p>For years, our agency has been a trusted supplier of premium quality Falcon cement and building
+                    materials across the region. Beyond standard cement solutions, we specialize in high-grade **Tile
+                    Bond** for strong adhesive tile installations and high-gloss **White Cement** for seamless
+                    finishings.</p>
+                <p>Whether you are managing large commercial structural projects or constructing your own dream house,
+                    we deliver superior building products with professional service to keep your construction budget
+                    fully optimized.</p>
+            </div>
+            <div class="about-stats">
+                <div class="stat-card">
+                    <h3>100%</h3>
+                    <p>Original Brands</p>
+                </div>
+                <div class="stat-card">
+                    <h3>All-In-One</h3>
+                    <p>Building Hub</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Wholesale</h3>
+                    <p>Price Margin</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Fast</h3>
+                    <p>Site Delivery</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" style="background-color: #FFF;">
+        <h2 class="sec-title">Our Premium Products</h2>
+        <div class="product-grid">
+
+            <div class="product-card">
+                <div class="prod-img bg-opc">🦅 Falcon OPC Cement</div>
+                <div class="prod-info">
+                    <h3>Falcon OPC Cement</h3>
+                    <p>Ideal for foundations, slabs, pillars, and standard plastering. Engineered to deliver lifelong
+                        structural strength.</p>
+                    <button class="view-gallery-btn" onclick="openGallery('opc')">👁️ View 10 Stock Varieties</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="prod-img bg-src">🦅 Falcon SRC Cement</div>
+                <div class="prod-info">
+                    <h3>Falcon SRC Cement</h3>
+                    <p>Sulphate Resistant cement designed to protect foundations from salinity, underground dampness,
+                        and hard water.</p>
+                    <button class="view-gallery-btn" onclick="openGallery('src')">👁️ View 10 Stock Varieties</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="prod-img bg-bond">🧱 Premium Tile Bond</div>
+                <div class="prod-info">
+                    <h3>Ultra-Grip Tile Bond</h3>
+                    <p>High-polymer cement bond formula providing a permanent, unbreakable grip for wall tiles, floors,
+                        and heavy marble floors.</p>
+                    <button class="view-gallery-btn" onclick="openGallery('bond')">👁️ View 10 Stock Varieties</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="prod-img bg-white">⚪ White Cement</div>
+                <div class="prod-info">
+                    <h3>Premium White Cement</h3>
+                    <p>Formulated for tile grouting, architectural designs, decorative borders, and a clean, high-gloss
+                        finish.</p>
+                    <button class="view-gallery-btn" onclick="openGallery('white')">👁️ View 10 Stock Varieties</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="modal" id="galleryModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeGallery()">&times;</span>
+            <h3 id="modalTitle"
+                style="color: var(--falcon-blue); border-bottom: 2px solid var(--falcon-gold); padding-bottom: 10px;">
+                Product Gallery</h3>
+            <div class="modal-grid" id="modalGrid">
+            </div>
+        </div>
+    </div>
+
+    <section id="rates" class="pricing-bg">
+        <h2 class="sec-title">Wholesale Rates & Smart Calculator</h2>
+        <div class="price-calc-container">
+
+            <div class="price-table-wrap">
+                <h3 style="margin-bottom:15px;">📊 Current Price List</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item Description</th>
+                            <th>Rate (Per Bag)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Falcon OPC Cement (50kg)</td>
+                            <td style="font-weight:700; color:var(--falcon-blue);">Rs. 1,450</td>
+                        </tr>
+                        <tr>
+                            <td>Falcon SRC Cement (50kg)</td>
+                            <td style="font-weight:700; color:var(--falcon-blue);">Rs. 1,490</td>
+                        </tr>
+                        <tr>
+                            <td>Premium Tile Bond (Bag)</td>
+                            <td style="font-weight:700; color:var(--falcon-blue);">Rs. 950</td>
+                        </tr>
+                        <tr>
+                            <td>White Cement Premium (Bag)</td>
+                            <td style="font-weight:700; color:var(--falcon-blue);">Rs. 2,100</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="calc-wrap">
+                <h3 style="margin-bottom:15px;">🧮 Auto Budget Calculator</h3>
+                <div class="form-group">
+                    <label>Select Construction Material</label>
+                    <select id="material-type" onchange="calculatePrice()">
+                        <option value="1450">Falcon OPC Cement (Rs. 1450)</option>
+                        <option value="1490">Falcon SRC Cement (Rs. 1490)</option>
+                        <option value="950">Premium Tile Bond (Rs. 950)</option>
+                        <option value="2100">White Cement Bag (Rs. 2100)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Bags Quantity</label>
+                    <input type="number" id="bags-qty" value="20" min="1" oninput="calculatePrice()">
+                </div>
+                <div class="calc-result" id="total-price-display">
+                    Total Estimated Amount: Rs. 29,000
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <h3>🦅 FALCON BUILDERS STORE & DISTRIBUTORS</h3>
+        <p>&copy; 2026 All Rights Reserved | Premium Digital Storefront</p>
+    </footer>
+
+    <script>
+        // Database arrays containing exactly 10 detailed variations per item
+        const galleryData = {
+            opc: Array.from({ length: 10 }, (_, i) => ({ name: `Falcon OPC Grade A-0${i + 1}`, rate: `Rs. 1,450`, img: `https://images.unsplash.com/photo-1589939705384-5185137a7f0f?q=80&w=200` })),
+            src: Array.from({ length: 10 }, (_, i) => ({ name: `Falcon SRC Anti-Salinity A-0${i + 1}`, rate: `Rs. 1,490`, img: `https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=200` })),
+            bond: Array.from({ length: 10 }, (_, i) => ({ name: `UltraGrip Heavy Bond B-0${i + 1}`, rate: `Rs. 950`, img: `https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=200` })),
+            white: Array.from({ length: 10 }, (_, i) => ({ name: `Super White Grout Finish W-0${i + 1}`, rate: `Rs. 2,100`, img: `https://images.unsplash.com/photo-1615713170963-2595d53721ff?q=80&w=200` }))
+        };
+
+        const titleMap = { opc: "Falcon OPC Cement Stock (10 Varieties)", src: "Falcon SRC Anti-Kalar Stock (10 Varieties)", bond: "Premium Tile Bond Options (10 Varieties)", white: "White Cement Finishing Stock (10 Varieties)" };
+
+        function openGallery(type) {
+            document.getElementById('modalTitle').innerText = titleMap[type];
+            const grid = document.getElementById('modalGrid');
+            grid.innerHTML = '';
+
+            galleryData[type].forEach(item => {
+                grid.innerHTML += `
+                    <div class="mini-card">
+                        <img src="${item.img}" alt="Stock image">
+                        <h5>${item.name}</h5>
+                        <span>${item.rate}</span>
+                    </div>
+                `;
+            });
+            document.getElementById('galleryModal').style.display = 'flex';
+        }
+
+        function closeGallery() {
+            document.getElementById('galleryModal').style.display = 'none';
+        }
+
+        function calculatePrice() {
+            let rate = document.getElementById('material-type').value;
+            let qty = document.getElementById('bags-qty').value;
+            if (qty < 0 || qty == '') qty = 0;
+            let total = rate * qty;
+            document.getElementById('total-price-display').innerText = "Total Estimated Amount: Rs. " + total.toLocaleString('en-IN');
+        }
+    </script>
+</body>
+
+</html>
